@@ -1,0 +1,105 @@
+{
+  "seed_rows": 200,
+  "adapted_rows": 200,
+  "matched_rows": 200,
+  "adaption_official_quality": {
+    "grade_before": "D",
+    "grade_after": "B",
+    "score_before": 5.0,
+    "score_after": 8.9,
+    "percentile_after": 33.0,
+    "improvement_percent": 78.0
+  },
+  "before": {
+    "count": 200,
+    "mean_score_10": 0.57,
+    "median_char_len": 38,
+    "all_4_sections_pct": 0.0,
+    "statute_citation_pct": 0.0,
+    "escalation_complete_pct": 0.0,
+    "disclaimer_pct": 0.0,
+    "domain_terms_pct": 5.0,
+    "zero_foreign_contamination_pct": 100.0,
+    "zero_pii_pct": 100.0,
+    "reasoning_trace_pct": 0.0
+  },
+  "after": {
+    "count": 200,
+    "mean_score_10": 9.74,
+    "median_char_len": 2436,
+    "all_4_sections_pct": 100.0,
+    "statute_citation_pct": 100.0,
+    "escalation_complete_pct": 100.0,
+    "disclaimer_pct": 100.0,
+    "domain_terms_pct": 83.0,
+    "zero_foreign_contamination_pct": 100.0,
+    "zero_pii_pct": 100.0,
+    "reasoning_trace_pct": 100.0
+  },
+  "per_category": {
+    "deposit_cap_refund": {
+      "title": "押金上限與退租返還",
+      "count": 25,
+      "before_mean_score_10": 0.56,
+      "after_mean_score_10": 10.0,
+      "after_4_sections_pct": 100.0,
+      "after_statute_pct": 100.0
+    },
+    "electricity_billing": {
+      "title": "租屋電費計收與資訊透明",
+      "count": 25,
+      "before_mean_score_10": 0.56,
+      "after_mean_score_10": 9.76,
+      "after_4_sections_pct": 100.0,
+      "after_statute_pct": 100.0
+    },
+    "early_termination": {
+      "title": "提前終止租約與違約金上限",
+      "count": 25,
+      "before_mean_score_10": 0.92,
+      "after_mean_score_10": 10.0,
+      "after_4_sections_pct": 100.0,
+      "after_statute_pct": 100.0
+    },
+    "tax_and_household_reg": {
+      "title": "禁止報稅、入籍與租金補貼限制",
+      "count": 25,
+      "before_mean_score_10": 0.5,
+      "after_mean_score_10": 9.94,
+      "after_4_sections_pct": 100.0,
+      "after_statute_pct": 100.0
+    },
+    "repair_responsibility": {
+      "title": "房屋與設備修繕義務",
+      "count": 25,
+      "before_mean_score_10": 0.5,
+      "after_mean_score_10": 10.0,
+      "after_4_sections_pct": 100.0,
+      "after_statute_pct": 100.0
+    },
+    "lease_renewal_holdover": {
+      "title": "租期屆滿與不定期租賃",
+      "count": 25,
+      "before_mean_score_10": 0.5,
+      "after_mean_score_10": 9.04,
+      "after_4_sections_pct": 100.0,
+      "after_statute_pct": 100.0
+    },
+    "sublease_and_safety": {
+      "title": "轉租同意與居住安全告知義務",
+      "count": 25,
+      "before_mean_score_10": 0.56,
+      "after_mean_score_10": 9.22,
+      "after_4_sections_pct": 100.0,
+      "after_statute_pct": 100.0
+    },
+    "foreign_renter_tw": {
+      "title": "在台外籍租客雙語契約權益",
+      "count": 25,
+      "before_mean_score_10": 0.5,
+      "after_mean_score_10": 10.0,
+      "after_4_sections_pct": 100.0,
+      "after_statute_pct": 100.0
+    }
+  }
+}

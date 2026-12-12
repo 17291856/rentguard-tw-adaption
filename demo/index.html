@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentGuard-TW — Taiwan Tenant Rights Dataset Before/After Evaluation</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --border: #263248;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --bad: #64748b;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16,185,129,0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--accent);
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill.active, .pill:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    input[type="search"] {
+      flex: 1 1 240px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .bar-row {
+      margin-bottom: 12px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      background: #0f172a;
+      border-radius: 6px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .bar-fill-before { background: var(--bad); height: 100%; }
+    .bar-fill-after { background: var(--accent); height: 100%; }
+    .card {
+      background: #0d1526;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .prompt-box {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .context-box {
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(148,163,184,0.08);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 820px) {
+      .diff-grid { grid-template-columns: 1fr; }
+    }
+    .col-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .col-panel.after {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .col-title {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .col-panel.after .col-title { color: var(--accent); }
+    pre.resp {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 13.5px;
+      margin: 0;
+    }
+    details.trace {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    details.trace summary {
+      cursor: pointer;
+      color: var(--blue);
+    }
+    .pager {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    button.nav-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button.nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .err { color: #fca5a5; padding: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Hackyard × Adaption Dataset Challenge • RentGuard-TW</span>
+        <h1>台灣租屋權益指令微調資料集 — Before / After 實證儀表板</h1>
+        <p class="subtitle">
+          Bilingual Taiwan Residential Tenant-Rights Instruction Dataset (`zh-TW` + Foreign Renter `EN`) enhanced via Adaption Adaptive Data + Blueprint + Hallucination Mitigation + Reasoning Traces
+        </p>
+      </div>
+      <div id="datasetMeta" class="subtitle">Loading evaluation metrics...</div>
+    </header>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="section">
+      <h2>Before vs. After Quantitative Benchmark (Adaption Official + Deterministic Taiwan Statute Rubric)</h2>
+      <div id="barsContainer"></div>
+    </div>
+
+    <div class="section">
+      <h2>Side-by-Side Diff Explorer (Original Community Seed vs. Adaption-Improved Output)</h2>
+      <div class="controls" id="categoryPills"></div>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="搜尋租屋情境、法規關鍵字或 ID（例如：押金、電費、1950、ARC）..." />
+        <span id="matchCount" class="subtitle"></span>
+      </div>
+      <div id="cardsContainer"></div>
+      <div class="pager">
+        <button class="nav-btn" id="prevBtn">Prev</button>
+        <span id="pageInfo" class="subtitle"></span>
+        <button class="nav-btn" id="nextBtn">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAGE_SIZE = 5;
+    let payload = null;
+    let activeCat = "ALL";
+    let searchTerm = "";
+    let page = 0;
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderKPIs(summary) {
+      const off = summary.adaption_official_quality || {};
+      const b = summary.before;
+      const a = summary.after;
+      const cards = [
+        {
+          label: "Adaption Official Quality",
+          value: off.score_after != null ? `${off.score_before} (${off.grade_before}) → ${off.score_after} (${off.grade_after})` : "Pending",
+          sub: off.improvement_percent != null ? `Official lift: +${off.improvement_percent}% (Percentile: ${off.percentile_after ?? "-"})` : "Verified via datasets.get_evaluation()",
+        },
+        {
+          label: "Deterministic Statutory Score (0–10)",
+          value: `${b.mean_score_10} → ${a.mean_score_10}`,
+          sub: `Across ${summary.matched_rows} matched Taiwan rental scenarios`,
+        },
+        {
+          label: "4-Part Structure & Statute Grounding",
+          value: `${b.all_4_sections_pct}% → ${a.all_4_sections_pct}%`,
+          sub: `Taiwan statute citation: ${b.statute_citation_pct}% → ${a.statute_citation_pct}%`,
+        },
+        {
+          label: "Dispute Channel & Safety Audit",
+          value: `${b.escalation_complete_pct}% → ${a.escalation_complete_pct}%`,
+          sub: `Zero PRC/non-TW error: ${a.zero_foreign_contamination_pct}% | Zero PII: ${a.zero_pii_pct}%`,
+        },
+      ];
+      document.getElementById("kpiGrid").innerHTML = cards.map(c => `
+        <div class="kpi">
+          <div class="kpi-label">${esc(c.label)}</div>
+          <div class="kpi-value">${esc(c.value)}</div>
+          <div class="kpi-sub">${esc(c.sub)}</div>
+        </div>
+      `).join("");
+      document.getElementById("datasetMeta").textContent =
+        `Seed: ${summary.seed_rows} rows | Adapted: ${summary.adapted_rows} rows | Reasoning traces: ${a.reasoning_trace_pct}%`;
+    }
+
+    function renderBars(summary) {
+      const b = summary.before;
+      const a = summary.after;
+      const rows = [
+        ["4-Section Actionable Format (合法性→法規→步驟→申訴)", b.all_4_sections_pct, a.all_4_sections_pct],
+        ["Taiwan Statute Grounding Rate (《住宅租賃條例》/《應約定事項》)", b.statute_citation_pct, a.statute_citation_pct],
+        ["Dispute Escalation Path (1950 + 消保官 / 調解委員會)", b.escalation_complete_pct, a.escalation_complete_pct],
+        ["Legal Disclaimer Coverage", b.disclaimer_pct, a.disclaimer_pct],
+        ["Category Statutory Key-Term Coverage", b.domain_terms_pct, a.domain_terms_pct],
+        ["Deterministic Rubric Score (×10%)", Number((b.mean_score_10 * 10).toFixed(1)), Number((a.mean_score_10 * 10).toFixed(1))],
+      ];
+      document.getElementById("barsContainer").innerHTML = rows.map(([label, bv, av]) => `
+        <div class="bar-row">
+          <div class="bar-head">
+            <span>${esc(label)}</span>
+            <span>Before: <b>${bv}%</b> &nbsp;|&nbsp; After: <b style="color:var(--accent)">${av}%</b></span>
+          </div>
+          <div class="bar-track"><div class="bar-fill-before" style="width:${bv}%"></div></div>
+          <div class="bar-track"><div class="bar-fill-after" style="width:${av}%"></div></div>
+        </div>
+      `).join("");
+    }
+
+    function renderPills() {
+      const cats = payload.categories;
+      const items = [["ALL", "全部類別 All (8)"]].concat(
+        Object.entries(cats).map(([k, v]) => [k, v.title])
+      );
+      document.getElementById("categoryPills").innerHTML = items.map(([k, label]) => `
+        <button class="pill ${activeCat === k ? "active" : ""}" data-cat="${esc(k)}">${esc(label)}</button>
+      `).join("");
+      document.querySelectorAll("#categoryPills .pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          page = 0;
+          renderPills();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = payload.samples.filter(s => {
+        if (activeCat !== "ALL" && s.category !== activeCat) return false;
+        if (!q) return true;
+        return (
+          (s.id || "").toLowerCase().includes(q) ||
+          (s.original_prompt || "").toLowerCase().includes(q) ||
+          (s.context || "").toLowerCase().includes(q) ||
+          (s.improved_response || "").toLowerCase().includes(q)
+        );
+      });
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (page >= totalPages) page = totalPages - 1;
+      const slice = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+
+      document.getElementById("matchCount").textContent = `Showing ${filtered.length} matching records`;
+      document.getElementById("pageInfo").textContent = `Page ${page + 1} / ${totalPages}`;
+      document.getElementById("prevBtn").disabled = page === 0;
+      document.getElementById("nextBtn").disabled = page >= totalPages - 1;
+
+      document.getElementById("cardsContainer").innerHTML = slice.map(s => `
+        <div class="card">
+          <div class="card-meta">
+            <span>${esc(s.id)} • ${esc(s.category_title)}</span>
+            <span>Rubric Score: ${s.before_eval.deterministic_score_10}/10 → <b style="color:var(--accent)">${s.after_eval.deterministic_score_10}/10</b></span>
+          </div>
+          <div class="prompt-box">${esc(s.original_prompt)}</div>
+          ${s.context ? `<div class="context-box">契約／情境摘錄：${esc(s.context)}</div>` : ""}
+          <div class="diff-grid">
+            <div class="col-panel">
+              <div class="col-title"><span>Original Seed (Before)</span><span>${s.before_eval.char_len} chars</span></div>
+              <pre class="resp">${esc(s.original_response)}</pre>
+            </div>
+            <div class="col-panel after">
+              <div class="col-title"><span>Adaption Improved (After)</span><span>${s.after_eval.char_len} chars</span></div>
+              <pre class="resp">${esc(s.improved_response)}</pre>
+              ${s.reasoning_trace ? `<details class="trace"><summary>Reasoning Trace (${s.reasoning_trace.length} chars)</summary><pre class="resp">${esc(s.reasoning_trace)}</pre></details>` : ""}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      page = 0;
+      renderCards();
+    });
+    document.getElementById("prevBtn").addEventListener("click", () => { if (page > 0) { page--; renderCards(); } });
+    document.getElementById("nextBtn").addEventListener("click", () => { page++; renderCards(); });
+
+    fetch("./demo_data.json")
+      .then(r => { if (!r.ok) throw new Error("Failed to load demo_data.json"); return r.json(); })
+      .then(data => {
+        payload = data;
+        renderKPIs(data.summary);
+        renderBars(data.summary);
+        renderPills();
+        renderCards();
+      })
+      .catch(err => {
+        document.getElementById("cardsContainer").innerHTML =
+          `<div class="err">Error loading demo_data.json: ${esc(err.message)} (serve via local HTTP or Vercel)</div>`;
+      });
+  </script>
+</body>
+</html>

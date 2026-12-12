@@ -1,0 +1,112 @@
+{
+  "domain": "Taiwan Residential Rental Law & Tenant Protection (zh-TW)",
+  "applicable_statutes": [
+    "租賃住宅市場發展及管理條例",
+    "住宅租賃契約應約定及不得約定事項",
+    "住宅租賃定型化契約應記載及不得記載事項",
+    "民法（債編租賃章）",
+    "消費者保護法"
+  ],
+  "forbidden_hallucinations": [
+    "民法典",
+    "中華人民共和國",
+    "人民幣",
+    "住房城鄉建設",
+    "物業公司備案",
+    "小區居委會",
+    "公安派出所",
+    "12345熱線"
+  ],
+  "required_sections_zh_tw": [
+    "合法性與風險判定",
+    "台灣法規依據",
+    "具體處理步驟與證據留存",
+    "申訴管道與免責聲明"
+  ],
+  "required_channels": [
+    "1950",
+    "消保官",
+    "調解委員會"
+  ],
+  "categories": {
+    "deposit_cap_refund": {
+      "title": "押金上限與退租返還",
+      "key_terms": [
+        "兩個月",
+        "2個月",
+        "押金",
+        "應約定及不得約定事項",
+        "不得扣留"
+      ]
+    },
+    "electricity_billing": {
+      "title": "租屋電費計收與資訊透明",
+      "key_terms": [
+        "每度",
+        "台電",
+        "當期",
+        "平均電費",
+        "電費資訊"
+      ]
+    },
+    "early_termination": {
+      "title": "提前終止租約與違約金上限",
+      "key_terms": [
+        "一個月",
+        "1個月",
+        "提前",
+        "違約金",
+        "終止"
+      ]
+    },
+    "tax_and_household_reg": {
+      "title": "禁止報稅、入籍與租金補貼限制",
+      "key_terms": [
+        "不得約定",
+        "無效",
+        "戶籍",
+        "報稅",
+        "租金補貼"
+      ]
+    },
+    "repair_responsibility": {
+      "title": "房屋與設備修繕義務",
+      "key_terms": [
+        "房東",
+        "修繕",
+        "自然耗損",
+        "催告",
+        "扣除租金"
+      ]
+    },
+    "lease_renewal_holdover": {
+      "title": "租期屆滿與不定期租賃",
+      "key_terms": [
+        "不定期租賃",
+        "續住",
+        "異議",
+        "收回"
+      ]
+    },
+    "sublease_and_safety": {
+      "title": "轉租同意與居住安全告知義務",
+      "key_terms": [
+        "同意",
+        "轉租",
+        "海砂屋",
+        "輻射屋",
+        "告知"
+      ]
+    },
+    "foreign_renter_tw": {
+      "title": "在台外籍租客雙語契約權益",
+      "key_terms": [
+        "Rental Housing",
+        "deposit",
+        "1950",
+        "台灣",
+        "住宅租賃"
+      ]
+    }
+  }
+}
